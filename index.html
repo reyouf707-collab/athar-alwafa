@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>للمحبة أثر | متوسطة وثانوية مارية القبطية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8ff;
+      --surface: #ffffff;
+      --lavender-soft: #f3eeff;
+      --lavender-mid: #e6dcff;
+      --purple-main: #6d4aff;
+      --purple-dark: #4b2ec4;
+      --purple-deep: #2b1966;
+      --text-main: #241b35;
+      --text-muted: #6c6185;
+      --border: #e5ddf7;
+      --danger: #d6365c;
+      --success: #1b8a5a;
+      --shadow: 0 10px 30px rgba(109, 74, 255, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #5c38e8 0%, #8364ff 55%, #a78bfa 100%);
+      color: #fff;
+      padding: 2.5rem 1.25rem 3.25rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      box-shadow: 0 12px 32px rgba(92, 56, 232, 0.2);
+    }
+
+    header::before, header::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.09);
+      pointer-events: none;
+    }
+    header::before { width: 240px; height: 240px; top: -80px; right: -60px; }
+    header::after { width: 180px; height: 180px; bottom: -70px; left: -40px; }
+
+    .school-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      padding: 0.35rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.9rem;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 4.5vw, 2.9rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.35rem;
+    }
+
+    header p.tagline {
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      opacity: 0.95;
+      font-weight: 500;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: -1.6rem auto 3rem;
+      padding: 0 1.2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Search & Filter Bar */
+    .controls-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.1rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.78rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: var(--bg);
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus { border-color: var(--purple-main); background: #fff; }
+
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .cat-pill {
+      border: 1px solid var(--border);
+      background: var(--lavender-soft);
+      color: var(--purple-deep);
+      padding: 0.5rem 0.95rem;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cat-pill.active, .cat-pill:hover {
+      background: var(--purple-main);
+      color: #fff;
+      border-color: var(--purple-main);
+    }
+
+    /* Sections & Grid */
+    .section-block { margin-bottom: 2.3rem; }
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--purple-deep);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-title::before {
+      content: "";
+      width: 6px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--purple-main);
+    }
+
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 1rem;
+    }
+
+    .staff-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.25rem 1.1rem;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+
+    .staff-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--purple-main);
+      box-shadow: 0 14px 32px rgba(109, 74, 255, 0.14);
+    }
+
+    .staff-top {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--lavender-mid), #d9c8ff);
+      color: var(--purple-dark);
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .staff-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .staff-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.7rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .msg-count {
+      background: var(--lavender-soft);
+      color: var(--purple-dark);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .write-hint { color: var(--purple-main); font-weight: 700; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 16, 51, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 24px;
+      padding: 1.6rem;
+      box-shadow: 0 24px 60px rgba(26, 16, 51, 0.28);
+      position: relative;
+      animation: pop 0.22s ease;
+    }
+
+    @keyframes pop {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-title-group h2 {
+      font-size: 1.4rem;
+      color: var(--purple-deep);
+      font-weight: 800;
+    }
+
+    .modal-title-group span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    /* Form */
+    .form-box {
+      background: var(--lavender-soft);
+      border: 1px solid var(--lavender-mid);
+      border-radius: 18px;
+      padding: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.45rem;
+      color: var(--purple-deep);
+    }
+
+    .values-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .val-chip {
+      border: 1.5px solid #d4c4ff;
+      background: #fff;
+      color: var(--purple-deep);
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .val-chip.selected {
+      background: var(--purple-main);
+      color: #fff;
+      border-color: var(--purple-main);
+    }
+
+    .input-field, textarea.input-field {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border: 1.5px solid #d9ccff;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      background: #fff;
+      margin-bottom: 0.85rem;
+      outline: none;
+    }
+
+    .input-field:focus { border-color: var(--purple-main); }
+
+    .btn-primary {
+      background: var(--purple-main);
+      color: #fff;
+      border: none;
+      padding: 0.78rem 1.4rem;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--purple-dark); }
+
+    .btn-secondary {
+      background: var(--lavender-soft);
+      color: var(--purple-dark);
+      border: 1px solid var(--lavender-mid);
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .alert-box {
+      display: none;
+      padding: 0.7rem 0.95rem;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+    }
+    .alert-box.error { display: block; background: #ffe8ee; color: var(--danger); }
+    .alert-box.ok { display: block; background: #e4f8ef; color: var(--success); }
+
+    /* Messages List */
+    .messages-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .msg-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .msg-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .msg-tag {
+      background: var(--lavender-soft);
+      color: var(--purple-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.18rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .msg-text {
+      font-size: 1rem;
+      color: var(--text-main);
+      margin-bottom: 0.7rem;
+      white-space: pre-line;
+    }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid #f2ecff;
+      padding-top: 0.55rem;
+    }
+
+    .msg-actions { display: flex; gap: 0.4rem; }
+
+    .btn-del {
+      background: #ffe8ee;
+      color: var(--danger);
+      border: none;
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Admin Bar (Hidden unless authenticated) */
+    .admin-banner {
+      display: none;
+      background: #2b1966;
+      color: #fff;
+      padding: 0.75rem 1.2rem;
+      border-radius: 14px;
+      margin-bottom: 1.2rem;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .admin-banner.active { display: flex; }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="school-badge">متوسطة وثانوية مارية القبطية</div>
+    <h1>للمحبة أثر</h1>
+    <p class="tagline">لأنّ الأثر لا يُنسى</p>
+  </header>
+
+  <main class="container">
+    <!-- شريط الإشراف يظهر فقط بعد التحقق من الرمز السري -->
+    <div id="adminBanner" class="admin-banner">
+      <span>🛡️ وضع الإشراف مفعّل — يمكنكِ حذف أي رسالة من داخل بطاقة المنسوبة.</span>
+      <button class="btn-secondary" onclick="logoutAdmin()">تسجيل خروج الإشراف</button>
+    </div>
+
+    <div class="controls-card">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحثي باسم المعلمة أو المنسوبة..." oninput="renderSections()">
+      </div>
+      <div class="cat-pills" id="categoryPills">
+        <button class="cat-pill active" data-cat="all" onclick="setCategory('all', this)">الجميع (28)</button>
+        <button class="cat-pill" data-cat="إدارة المدرسة" onclick="setCategory('إدارة المدرسة', this)">إدارة المدرسة</button>
+        <button class="cat-pill" data-cat="التوجيه الطلابي" onclick="setCategory('التوجيه الطلابي', this)">التوجيه الطلابي</button>
+        <button class="cat-pill" data-cat="الهيئة الإدارية" onclick="setCategory('الهيئة الإدارية', this)">الهيئة الإدارية</button>
+        <button class="cat-pill" data-cat="الهيئة التعليمية" onclick="setCategory('الهيئة التعليمية', this)">الهيئة التعليمية</button>
+      </div>
+    </div>
+
+    <div id="sectionsContainer"></div>
+  </main>
+
+  <footer>
+    مبادرة «أثر الوفاء» — إهداء لمنسوبات متوسطة وثانوية مارية القبطية 💜
+  </footer>
+
+  <!-- نافذة المنسوبة وكتابة الرسالة -->
+  <div class="modal-backdrop" id="staffModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="modalStaffName"></h2>
+          <span id="modalStaffRole"></span>
+        </div>
+        <button class="close-btn" onclick="closeStaffModal()">×</button>
+      </div>
+
+      <div class="form-box">
+        <label class="form-label">اختاري القيم التي تميّزت بها (يمكنكِ اختيار أكثر من قيمة):</label>
+        <div class="values-wrap" id="valuesContainer"></div>
+
+        <label class="form-label" for="msgContent">رسالتكِ أو موقفكِ الجميل:</label>
+        <textarea id="msgContent" class="input-field" rows="3" placeholder="اكتبي كلمة شكر أو موقفاً جميلاً لا يُنسى..."></textarea>
+
+        <label class="form-label" for="senderName">الاسم (اختياري):</label>
+        <input type="text" id="senderName" class="input-field" placeholder="مثال: طالبتكِ المحبّة / أو اتركيه فارغاً">
+
+        <div id="formAlert" class="alert-box"></div>
+        <button class="btn-primary" onclick="submitMessage()">إرسال الأثر الجميل 💜</button>
+      </div>
+
+      <div class="messages-header">
+        <h3 style="color: var(--purple-deep); font-size: 1.1rem;">رسائل الوفاء (<span id="modalMsgCount">0</span>)</h3>
+        <button class="btn-secondary" onclick="copyAllMessages()">نسخ جميع الرسائل للتكريم 📋</button>
+      </div>
+
+      <div id="messagesList"></div>
+    </div>
+  </div>
+
+  <!-- نافذة دخول الإشراف السرية (تفتح فقط عند إضافة ?admin=1 للرابط) -->
+  <div class="modal-backdrop" id="adminLoginModal">
+    <div class="modal" style="max-width: 420px;">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2>دخول الإشراف</h2>
+          <span>مخصص لمشرفة المنصة فقط</span>
+        </div>
+        <button class="close-btn" onclick="document.getElementById('adminLoginModal').classList.remove('open')">×</button>
+      </div>
+      <label class="form-label" for="adminSecretInput">أدخلي الرمز السري:</label>
+      <input type="password" id="adminSecretInput" class="input-field" placeholder="••••••••">
+      <div id="adminAlert" class="alert-box"></div>
+      <button class="btn-primary" style="width:100%;" onclick="verifyAdmin()">دخول</button>
+    </div>
+  </div>
+
+  <!-- Canvas مخفي لتوليد بطاقة الإهداء -->
+  <canvas id="cardCanvas" width="1080" height="1080" style="display:none;"></canvas>
+
+  <script>
+    // ====== إعدادات الإشراف (غيري الرمز السري هنا متى ما حبيتي) ======
+    const ADMIN_SECRET = "roro2026";
+    const STORAGE_KEY = "athar_alwafa_messages_v1";
+
+    // ====== قائمة المنسوبات الكاملة (28 منسوبة) ======
+    const STAFF_LIST = [
+      // إدارة المدرسة
+      { id: "s1", name: "أ. صالحة راشد", role: "المديرة", category: "إدارة المدرسة" },
+      { id: "s2", name: "أ. وضحا جبار", role: "الوكيلة", category: "إدارة المدرسة" },
+      // التوجيه الطلابي
+      { id: "s3", name: "أ. شرعا سفر", role: "المرشدة الطلابية", category: "التوجيه الطلابي" },
+      // الهيئة الإدارية
+      { id: "s4", name: "أ. باضا مدشوش", role: "إدارية", category: "الهيئة الإدارية" },
+      { id: "s5", name: "أ. صالحه الزهراني", role: "إدارية", category: "الهيئة الإدارية" },
+      { id: "s6", name: "أ. عايضه حنش", role: "إدارية", category: "الهيئة الإدارية" },
+      // الهيئة التعليمية (22 معلمة)
+      { id: "s7", name: "أ. ولاء عبدالرحمن", role: "معلمة", category: "الهيئة التعليمية" },
+      { id: "s8", name: "أ. نجوى عشيش", role: "معلمة", category: "الهيئة التعليمية" },
+      { id: "s9", name: "أ. العنود سعد", role: "معلمة", category: "الهيئة التعليمية" },
+      { id: "s10", name: "أ. ورد نوار", role: "معلمة", category: "الهيئة التعليمية" },
+      { id: "s11", name: "أ. جواهر البركاتي", role: "معلمة", category: "الهيئة التعليمية" },
+      { id: "s12", name: "أ. نوره مغرم", role: "معلمة", category: "الهيئة التعليمية" },
+      { id: "s13", name: "أ. فاطمه عمير", role: "معلمة", category: "الهيئة التعليمية" },
+      { id: "s14", name: "أ. ميعاد بريك", role: "معلمة", category: "الهيئة التعليمية" },
+      { id: "s15", name: "أ. صالحه مسعود", role: "معلمة", category: "الهيئة التعليمية" },
+      { id: "s16", name: "أ. ريم حمود", role: "معلمة", category: "الهيئة التعليمية" },
+      { id: "s17", name: "أ. ايمان صالح", role: "معلمة", category: "الهيئة التعليمية" },
+      { id: "s18", name: "أ. شيخه عايض", role: "معلمة", category: "الهيئة التعليمية" },
+      { id: "s19", name: "أ. جوهره سعد", role: "معلمة", category: "الهيئة التعليمية" },
+      { id: "s20", name: "أ. نوره عبدالله", role: "معلمة", category: "الهيئة التعليمية" },
+      { id: "s21", name: "أ. ندى سعود", role: "معلمة", category: "الهيئة التعليمية" },
+      { id: "s22", name: "أ. سميرة سالم", role: "معلمة", category: "الهيئة التعليمية" },
+      { id: "s23", name: "أ. فاطمه ذيبان", role: "معلمة", category: "الهيئة التعليمية" },
+      { id: "s24", name: "أ. أحلام الجوفي", role: "معلمة", category: "الهيئة التعليمية" },
+      { id: "s25", name: "أ. حصه عويض", role: "معلمة", category: "الهيئة التعليمية" },
+      { id: "s26", name: "أ. لارا الربيعي", role: "معلمة", category: "الهيئة التعليمية" },
+      { id: "s27", name: "أ. شروق القرشي", role: "معلمة", category: "الهيئة التعليمية" },
+      { id: "s28", name: "أ. نجود القرشي", role: "معلمة", category: "الهيئة التعليمية" }
+    ];
+
+    const VALUES_OPTIONS = [
+      "العطاء والإخلاص",
+      "الاحتواء واللطف",
+      "التحفيز والتشجيع",
+      "القدوة الحسنة",
+      "الإبداع في التعليم",
+      "الصبر والحكمة",
+      "الدعم المستمر",
+      "الابتسامة والتفاؤل"
+    ];
+
+    // كلمات مرفوضة تلقائياً للحفاظ على بيئة إيجابية
+    const BLOCKED_WORDS = [
+      "غبي", "غبيه", "حمار", "كلب", "تافه", "تافهه", "سيئه", "سيئ",
+      "اكره", "أكره", "زفت", "قرف", "حقير", "حقيره", "نذل", "وقح", "وقحه",
+      "فاشل", "فاشله", "مقرف", "سخيف", "سخيفه", "ملل", "كذب", "كذابه"
+    ];
+
+    let currentCategory = "all";
+    let activeStaffId = null;
+    let selectedValues = [];
+    let isAdmin = sessionStorage.getItem("athar_admin_auth") === "true";
+
+    function getAllMessages() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveAllMessages(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderSections();
+    }
+
+    function renderSections() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const container = document.getElementById("sectionsContainer");
+      const allMsgs = getAllMessages();
+      container.innerHTML = "";
+
+      const categories = ["إدارة المدرسة", "التوجيه الطلابي", "الهيئة الإدارية", "الهيئة التعليمية"];
+
+      categories.forEach(cat => {
+        if (currentCategory !== "all" && currentCategory !== cat) return;
+
+        const filtered = STAFF_LIST.filter(s =>
+          s.category === cat && s.name.toLowerCase().includes(query)
+        );
+
+        if (filtered.length === 0) return;
+
+        const sec = document.createElement("section");
+        sec.className = "section-block";
+        sec.innerHTML = `<h2 class="section-title">${cat}</h2>`;
+
+        const grid = document.createElement("div");
+        grid.className = "staff-grid";
+
+        filtered.forEach(person => {
+          const count = (allMsgs[person.id] || []).length;
+          const initial = person.name.replace("أ.", "").trim().charAt(0);
+          const card = document.createElement("div");
+          card.className = "staff-card";
+          card.onclick = () => openStaffModal(person.id);
+          card.innerHTML = `
+            <div class="staff-top">
+              <div class="avatar">${initial}</div>
+              <div class="staff-name">${person.name}</div>
+            </div>
+            <div class="staff-footer">
+              <span class="msg-count">${count} ${count === 1 ? "رسالة" : "رسائل"}</span>
+              <span class="write-hint">اكتبي أثراً ←</span>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        sec.appendChild(grid);
+        container.appendChild(sec);
+      });
+    }
+
+    function openStaffModal(staffId) {
+      activeStaffId = staffId;
+      selectedValues = [];
+      const person = STAFF_LIST.find(s => s.id === staffId);
+      document.getElementById("modalStaffName").textContent = person.name;
+      document.getElementById("modalStaffRole").textContent = `${person.role} • متوسطة وثانوية مارية القبطية`;
+      document.getElementById("msgContent").value = "";
+      document.getElementById("senderName").value = "";
+      hideAlert();
+
+      const valuesWrap = document.getElementById("valuesContainer");
+      valuesWrap.innerHTML = "";
+      VALUES_OPTIONS.forEach(val => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "val-chip";
+        chip.textContent = val;
+        chip.onclick = () => {
+          if (selectedValues.includes(val)) {
+            selectedValues = selectedValues.filter(v => v !== val);
+            chip.classList.remove("selected");
+          } else {
+            selectedValues.push(val);
+            chip.classList.add("selected");
+          }
+        };
+        valuesWrap.appendChild(chip);
+      });
+
+      renderModalMessages();
+      document.getElementById("staffModal").classList.add("open");
+    }
+
+    function closeStaffModal() {
+      document.getElementById("staffModal").classList.remove("open");
+      activeStaffId = null;
+      renderSections();
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "staffModal") closeStaffModal();
+    }
+
+    function containsBadWords(text) {
+      const normalized = text.toLowerCase().replace(/[إأآ]/g, "ا").replace(/ة/g, "ه");
+      return BLOCKED_WORDS.some(word => {
+        const w = word.replace(/[إأآ]/g, "ا").replace(/ة/g, "ه");
+        return normalized.includes(w);
+      });
+    }
+
+    function showAlert(msg, type) {
+      const box = document.getElementById("formAlert");
+      box.textContent = msg;
+      box.className = `alert-box ${type}`;
+    }
+
+    function hideAlert() {
+      const box = document.getElementById("formAlert");
+      box.className = "alert-box";
+    }
+
+    function submitMessage() {
+      const content = document.getElementById("msgContent").value.trim();
+      const sender = document.getElementById("senderName").value.trim() || "طالبة محبّة";
+
+      if (selectedValues.length === 0) {
+        showAlert("فضلاً اختاري قيمة واحدة على الأقل قبل الإرسال.", "error");
+        return;
+      }
+      if (content.length < 6) {
+        showAlert("فضلاً اكتبي رسالة شكر أو موقفاً واضحاً لا يقل عن 6 أحرف.", "error");
+        return;
+      }
+      if (containsBadWords(content) || containsBadWords(sender)) {
+        showAlert("عذراً، المنصة مخصصة للكلمات الإيجابية والراقية فقط.", "error");
+        return;
+      }
+
+      const allMsgs = getAllMessages();
+      if (!allMsgs[activeStaffId]) allMsgs[activeStaffId] = [];
+
+      allMsgs[activeStaffId].unshift({
+        id: Date.now().toString(),
+        values: [...selectedValues],
+        text: content,
+        sender: sender,
+        date: new Date().toLocaleDateString("ar-SA")
+      });
+
+      saveAllMessages(allMsgs);
+      document.getElementById("msgContent").value = "";
+      document.getElementById("senderName").value = "";
+      selectedValues = [];
+      document.querySelectorAll(".val-chip").forEach(c => c.classList.remove("selected"));
+
+      showAlert("تم حفظ رسالتكِ الجميلة بكل حب ووفاء 💜", "ok");
+      renderModalMessages();
+    }
+
+    function renderModalMessages() {
+      const allMsgs = getAllMessages();
+      const list = allMsgs[activeStaffId] || [];
+      document.getElementById("modalMsgCount").textContent = list.length;
+
+      const container = document.getElementById("messagesList");
+      if (list.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:1.5rem 0;">كوني أول من يترك أثراً جميلاً هنا ✨</p>`;
+        return;
+      }
+
+      container.innerHTML = "";
+      list.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "msg-card";
+        const tagsHtml = item.values.map(v => `<span class="msg-tag">${v}</span>`).join("");
+        const delBtn = isAdmin ? `<button class="btn-del" onclick="deleteMessage('${item.id}')">حذف</button>` : "";
+
+        card.innerHTML = `
+          <div class="msg-tags">${tagsHtml}</div>
+          <div class="msg-text">${escapeHtml(item.text)}</div>
+          <div class="msg-meta">
+            <span>المرسلة: <strong>${escapeHtml(item.sender)}</strong> • ${item.date}</span>
+            <div class="msg-actions">
+              <button class="btn-secondary" onclick="downloadGiftCard('${item.id}')">حفظ كبطاقة إهداء 🎁</button>
+              ${delBtn}
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function deleteMessage(msgId) {
+      if (!isAdmin) return;
+      const allMsgs = getAllMessages();
+      allMsgs[activeStaffId] = (allMsgs[activeStaffId] || []).filter(m => m.id !== msgId);
+      saveAllMessages(allMsgs);
+      renderModalMessages();
+    }
+
+    function copyAllMessages() {
+      const person = STAFF_LIST.find(s => s.id === activeStaffId);
+      const list = getAllMessages()[activeStaffId] || [];
+      if (list.length === 0) {
+        alert("لا توجد رسائل لنسخها حالياً.");
+        return;
+      }
+      const formatted = [
+        `✨ رسائل الوفاء والتقدير لـ ${person.name} (${person.role}) ✨`,
+        `متوسطة وثانوية مارية القبطية — منصة للمحبة أثر`,
+        `----------------------------------------`,
+        ...list.map((m, i) => `${i + 1}. [${m.values.join("، ")}]\n"${m.text}"\n— ${m.sender} (${m.date})\n`)
+      ].join("\n");
+
+      navigator.clipboard.writeText(formatted).then(() => {
+        alert("تم نسخ جميع الرسائل بنجاح! جاهزة للصق في ملف التكريم 💜");
+      });
+    }
+
+    // توليد وتحميل بطاقة إهداء PNG
+    function downloadGiftCard(msgId) {
+      const person = STAFF_LIST.find(s => s.id === activeStaffId);
+      const item = (getAllMessages()[activeStaffId] || []).find(m => m.id === msgId);
+      if (!item) return;
+
+      const canvas = document.getElementById("cardCanvas");
+      const ctx = canvas.getContext("2d");
+
+      // خلفية متدرجة ناعمة
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+      grad.addColorStop(0, "#f5f0ff");
+      grad.addColorStop(1, "#e6dcff");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1080);
+
+      // إطار أبيض داخلي
+      ctx.fillStyle = "#ffffff";
+      roundRect(ctx, 70, 70, 940, 940, 44);
+      ctx.fill();
+
+      // شريط علوي بنفسجي
+      const headerGrad = ctx.createLinearGradient(70, 70, 1010, 260);
+      headerGrad.addColorStop(0, "#5c38e8");
+      headerGrad.addColorStop(1, "#8b6eff");
+      ctx.fillStyle = headerGrad;
+      roundRect(ctx, 70, 70, 940, 190, 44);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.font = "bold 46px Tajawal, sans-serif";
+      ctx.fillText("للمحبة أثر • لأنّ الأثر لا يُنسى", 540, 155);
+      ctx.font = "30px Tajawal, sans-serif";
+      ctx.fillText("متوسطة وثانوية مارية القبطية", 540, 215);
+
+      // اسم المنسوبة
+      ctx.fillStyle = "#2b1966";
+      ctx.font = "bold 44px Tajawal, sans-serif";
+      ctx.fillText(`إهداء إلى: ${person.name}`, 540, 345);
+
+      // القيم
+      ctx.fillStyle = "#6d4aff";
+      ctx.font = "bold 28px Tajawal, sans-serif";
+      ctx.fillText(item.values.join("  •  "), 540, 405);
+
+      // نص الرسالة (ملتف)
+      ctx.fillStyle = "#241b35";
+      ctx.font = "34px Tajawal, sans-serif";
+      wrapCanvasText(ctx, `« ${item.text} »`, 540, 500, 800, 54);
+
+      // التوقيع
+      ctx.fillStyle = "#6c6185";
+      ctx.font = "bold 30px Tajawal, sans-serif";
+      ctx.fillText(`المرسلة: ${item.sender}`, 540, 910);
+
+      const link = document.createElement("a");
+      link.download = `بطاقة-وفاء-${person.name}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(" ");
+      let line = "";
+      let currentY = y;
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + " ";
+        if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+          ctx.fillText(line.trim(), x, currentY);
+          line = words[n] + " ";
+          currentY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line.trim(), x, currentY);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      }[m]));
+    }
+
+    // التحقق من رابط الإشراف السري (?admin=1)
+    function checkAdminQuery() {
+      if (isAdmin) {
+        document.getElementById("adminBanner").classList.add("active");
+      }
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("admin") === "1" && !isAdmin) {
+        document.getElementById("adminLoginModal").classList.add("open");
+      }
+    }
+
+    function verifyAdmin() {
+      const val = document.getElementById("adminSecretInput").value;
+      const alertBox = document.getElementById("adminAlert");
+      if (val === ADMIN_SECRET) {
+        isAdmin = true;
+        sessionStorage.setItem("athar_admin_auth", "true");
+        document.getElementById("adminLoginModal").classList.remove("open");
+        document.getElementById("adminBanner").classList.add("active");
+        // تنظيف الرابط
+        window.history.replaceState({}, document.title, window.location.pathname);
+      } else {
+        alertBox.textContent = "الرمز السري غير صحيح.";
+        alertBox.className = "alert-box error";
+      }
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      sessionStorage.removeItem("athar_admin_auth");
+      document.getElementById("adminBanner").classList.remove("active");
+      renderSections();
+    }
+
+    // تشغيل أولي
+    checkAdminQuery();
+    renderSections();
+  </script>
+</body>
+</html>
